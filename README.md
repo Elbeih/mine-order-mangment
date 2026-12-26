@@ -2,7 +2,7 @@
 
 A small order desk for a team: log in, add orders, follow their status and see who changed what. The interface works in English and Arabic (right to left).
 
-- **Live demo:** _add the deployment link_
+- **Live demo:** mine-order-mangment.vercel.app
 - **Demo account:** press "Use the demo account" on the login page
 
 ## Features
