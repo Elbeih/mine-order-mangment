@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+ * The look comes from multi-part order pads: each status is one coloured copy,
+ * and the text is carbon-paper blue.
+ */
+@theme {
+  --font-sans: "Readex Pro Variable", system-ui, sans-serif;
+
+  --color-ink: #1b2350;
+  --color-ink-soft: #515a80;
+  --color-desk: #dfe5ee;
+  --color-sheet: #ffffff;
+  --color-rule: #c3ccdc;
+  --color-danger: #a3142f;
+
+  --color-pending: #ffe07a;
+  --color-processing: #a9cbf7;
+  --color-completed: #a5dcb4;
+  --color-cancelled: #f6b8c3;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-desk);
+    color: var(--color-ink);
+  }
+  body {
+    font-weight: 350;
+  }
+  h1,
+  h2 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-sm border border-ink px-5 py-2 font-medium;
+  }
+  .btn:disabled {
+    @apply cursor-wait opacity-60;
+  }
+  .btn-primary {
+    @apply bg-ink text-white hover:bg-[#2c3778];
+  }
+  .btn-plain {
+    @apply bg-sheet hover:bg-desk;
+  }
+  .btn-danger {
+    @apply border-danger bg-danger text-white hover:bg-[#82102a];
+  }
+  .link {
+    @apply font-medium underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .field {
+    @apply block min-h-11 w-full rounded-sm border border-ink-soft bg-sheet px-3 py-2;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-2 border-danger;
+  }
+  .sheet {
+    @apply border border-rule bg-sheet;
+  }
+}
